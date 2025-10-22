@@ -1,23 +1,22 @@
-<div class="sheet-viewport" >
-  <div class="sheet-grid" #sheetGrid [style.--cols]="cols.length" [style.--rows]="rows.length">
+<div #viewPort class="sheet-viewport" >
+  <div #sheetGrid class="sheet-grid" [style.--cols]="cols().length" [style.--rows]="rows().length">
     <div class="cell corner">[corner]</div>
 
-    @for(col of cols; track col; let idx = $index) {
+    @for(col of cols(); track col; let idx = $index) {
       <div class="cell col-header" [attr.col]="idx">Col {{idx}}</div>
     }
 
-    @for(row of rows; track row; let idx = $index) {
-      <div class="cell row-header" [attr.row]="idx" [style.grid-row]="idx + 2">Row {{idx}}</div>
-    }
+    @for(row of vRows(); track row.index) {
 
-    @for(row of rows; track row; let rowIdx = $index) {
-      @for(col of cols; track col; let colIdx = $index) {
+      <div class="cell row-header" [attr.row]="row.index" [style.grid-row]="row.index + 2">Row {{row.index}}</div>
+
+      @for(col of cols(); track col; let colIdx = $index) {
         <div 
           [attr.col]="colIdx" 
-          [attr.row]="rowIdx" 
-          class="cell" 
-          (mouseenter)="onCellMouseEnter(rowIdx, colIdx)"
-          (mouseleave)="onCellMouseLeave(rowIdx, colIdx)">
+          [attr.row]="row.index" 
+          class="cell data-cell" 
+          (mouseenter)="onCellMouseEnter(row.index, colIdx)"
+          (mouseleave)="onCellMouseLeave(row.index, colIdx)">
         </div>
       }
     }
